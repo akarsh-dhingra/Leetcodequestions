@@ -1219,4 +1219,5 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | Problem Name | Difficulty |
 | ------- | ------- |
 | [0169-majority-element](https://github.com/akarsh-dhingra/Leetcodequestions/tree/master/0169-majority-element) |
+| [0229-majority-element-ii](https://github.com/akarsh-dhingra/Leetcodequestions/tree/main/0229-majority-element-ii/) | Medium |
 <!---LeetCode Topics End-->
