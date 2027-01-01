@@ -2,39 +2,44 @@ class Solution {
 public:
     vector<int> majorityElement(vector<int>& nums) {
         int n=nums.size();
+        int el1=0;
+        int el2=0;
         int cnt1=0;
         int cnt2=0;
-        int el1=INT_MIN;
-        int el2=INT_MIN; 
-        // 0 0 0 0 0 0 0
-        for(int i=0;i<n;i++){
-            if(cnt1==0 && nums[i]!=el2){
+
+        for(int i=0;i<nums.size();i++){
+            if(nums[i]==el1 && cnt1>0){
+                cnt1++;
+            }
+            else if(nums[i]==el2 && cnt2>0){
+                cnt2++;
+            }
+            else if(cnt1==0){
                 el1=nums[i];
-                cnt1+=1;
+                cnt1=1;
             }
-            else if(cnt2==0 && nums[i] !=el1){
+            else if(cnt2==0){
                 el2=nums[i];
-                cnt2+=1;
+                cnt2=1;
             }
-            else if(nums[i]==el1) cnt1++;
-            else if(nums[i]==el2) cnt2++;
-            else{
+            else {
                 cnt1--;
                 cnt2--;
             }
         }
-        
-        vector<int>ans;
-        int fre1=0;
-        int fre2=0;
-        for(int i=0;i<n;i++){
-            if(nums[i]==el1) fre1++;
-            if(nums[i]==el2) fre2++;
+        cnt1=0;
+        cnt2=0;
+        for(int x:nums){
+            if(el1==x) cnt1++;
+           else if(el2==x) cnt2++;
         }
-
-        int mini=(int)n/3+1; 
-        if(fre1>=mini) ans.push_back(el1); 
-        if(fre2>=mini) ans.push_back(el2); 
+        vector<int>ans;
+        if(cnt1>floor(n/3)){
+            ans.push_back(el1);
+        }
+        if(cnt2>floor(n/3)){
+            ans.push_back(el2);
+        }
         return ans;
     }
 };
